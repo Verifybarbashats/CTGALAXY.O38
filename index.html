@@ -38,39 +38,54 @@
             flex-shrink: 0;
         }
 
-        /* --- ELEMENTOS COMUNES --- */
+        #screen-2 {
+            overflow-y: auto;
+            display: block;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .content-scroll {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100%;
+            width: 100%;
+        }
+
         .logo-img { width: 80px; height: auto; margin-bottom: 2px; }
         .logo-large { width: 85%; max-width: 260px; height: auto; margin: auto; }
         .brand-title { font-size: clamp(32px, 9vw, 46px); font-weight: 900; letter-spacing: -1.2px; margin: 0; line-height: 0.85; }
         .brand-subtitle { font-size: 13px; font-weight: 700; margin-top: 4px; }
         .verify-btn { width: 270px; max-width: 80%; height: auto; cursor: pointer; flex-shrink: 0; }
         
-        .footer { flex-shrink: 0; width: 100%; padding-bottom: 1vh; }
+        /* Ajuste para subir el botón y textos */
+        .footer { 
+            flex-shrink: 0; 
+            width: 100%; 
+            padding-bottom: 2vh; 
+            margin-top: -20px; /* Sube todo el bloque */
+        }
+        
         .footer-text { font-size: 13px; font-weight: 900; }
         .footer-copyright { font-size: 7px; font-weight: 700; margin-top: 2px; text-transform: uppercase; }
 
-        /* --- PANTALLA 1 --- */
         .main-title-v1 { font-size: clamp(35px, 10vw, 50px); font-weight: 900; margin: 0; line-height: 1; }
         .instruction-text { font-size: 12px; font-weight: 700; margin-top: 8px; line-height: 1.2; max-width: 280px; text-transform: uppercase; margin-left: auto; margin-right: auto; }
 
-        /* --- PANTALLA 2 (CT GALAXY) --- */
         .back-button { position: absolute; top: 15px; left: 15px; cursor: pointer; z-index: 10; padding: 10px; }
         
-        /* GORRA 30% MÁS GRANDE */
         .product-img {
-            flex-grow: 1;
             width: 100%;
-            max-width: 450px; /* Incrementado para dar espacio al 30% más */
-            max-height: 48vh; /* Subido de 35vh a 48vh para que se vea mucho más grande */
+            max-width: 450px; 
+            max-height: 45vh; 
             object-fit: contain;
-            margin: 0.5vh 0;
-            transform: scale(1.1); /* Toque extra de escala visual */
+            margin: 10px 0;
+            transform: scale(1.1);
         }
 
         .scan-label { font-size: 11px; font-weight: 600; letter-spacing: 0.5px; margin-bottom: 2px; }
         .counter-group { font-size: 28px; font-weight: 700; margin-bottom: 8px; display: flex; justify-content: center; gap: 6px; }
 
-        /* --- PESTAÑITA NFC --- */
         #nfc-screen {
             display: none;
             position: fixed;
@@ -100,7 +115,6 @@
         .nfc-desc { font-size: 13px; opacity: 0.75; line-height: 1.4; max-width: 240px; margin: 0 auto; }
         .close-nfc { position: absolute; top: 20px; right: 25px; font-size: 24px; cursor: pointer; }
 
-        /* BOLITAS ANIMADAS (RETRASO 1.5s) */
         .dots-overlay {
             position: absolute;
             top: -60px; left: 50%;
@@ -130,38 +144,40 @@
         
         <img src="logo.png" class="logo-large">
 
-        <div class="footer">
+        <div class="footer" style="margin-top: 0;">
             <img src="verify.png" class="verify-btn" onclick="abrirNFC()" style="margin-bottom: 2vh;">
             <div class="footer-text">QUIEN MÁS SI NO BARBAS?</div>
             <div class="footer-copyright">© 2025 EL BARBAS HATS. ALL RIGHTS RESERVED.</div>
         </div>
     </div>
 
-    <div class="container">
-        <div class="back-button" onclick="irAInicio()">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.5">
-                <line x1="19" y1="12" x2="5" y2="12"></line>
-                <polyline points="12 19 5 12 12 5"></polyline>
-            </svg>
-        </div>
-
-        <div class="header-section">
-            <img src="logo.png" class="logo-img">
-            <h1 class="brand-title">AUTHENTIC</h1>
-            <div class="brand-subtitle">CT GALAXY</div>
-        </div>
-
-        <img src="gorra.jpeg" class="product-img">
-
-        <div class="footer">
-            <div class="scan-label">TOTAL SCAN COUNT :</div>
-            <div class="counter-group">
-                <span id="num">1</span>
-                <span>SCANS</span>
+    <div class="container" id="screen-2">
+        <div class="content-scroll">
+            <div class="back-button" onclick="irAInicio()">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.5">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
             </div>
-            <img src="verify.png" class="verify-btn" style="cursor: default; margin-bottom: 1.5vh;">
-            <div class="footer-text">QUIEN MÁS SI NO BARBAS?</div>
-            <div class="footer-copyright">© 2025 EL BARBAS HATS. ALL RIGHTS RESERVED.</div>
+
+            <div class="header-section" style="margin-top: 2vh;">
+                <img src="logo.png" class="logo-img">
+                <h1 class="brand-title">AUTHENTIC</h1>
+                <div class="brand-subtitle">CT GALAXY</div>
+            </div>
+
+            <img src="gorra.jpeg" class="product-img">
+
+            <div class="footer">
+                <div class="scan-label">TOTAL SCAN COUNT :</div>
+                <div class="counter-group">
+                    <span id="num">1</span>
+                    <span>SCANS</span>
+                </div>
+                <img src="verify.png" class="verify-btn" style="cursor: default; margin-bottom: 1vh; margin-top: -10px;">
+                <div class="footer-text">QUIEN MÁS SI NO BARBAS?</div>
+                <div class="footer-copyright">© 2025 EL BARBAS HATS. ALL RIGHTS RESERVED.</div>
+            </div>
         </div>
     </div>
 </div>
@@ -184,44 +200,35 @@
     const nfcScreen = document.getElementById('nfc-screen');
     const dotsContainer = document.getElementById('dots-container');
     const numDisplay = document.getElementById("num");
+    const screen2 = document.getElementById('screen-2');
 
-    // Token único para CT GALAXY GLOBAL
-    const token = "barbas_global_galaxy_v1"; 
-    const apiURL = `https://keyvalue.xyz/v1/key/${token}`;
+    const storageKey = "b82728"; 
 
-    async function cargarContadorGlobal() {
-        try {
-            const res = await fetch(apiURL);
-            const val = await res.text();
-            numDisplay.innerText = (val && !isNaN(val)) ? val : "1";
-        } catch (e) { numDisplay.innerText = "1"; }
+    function cargarContadorLocal() {
+        const val = localStorage.getItem(storageKey);
+        numDisplay.innerText = (val && !isNaN(val)) ? val : "1";
     }
 
-    async function incrementarContadorGlobal() {
+    function incrementarContadorLocal() {
         let actual = parseInt(numDisplay.innerText) || 1;
         let nuevo = actual + 1;
         numDisplay.innerText = nuevo;
-        try {
-            await fetch(`${apiURL}/${nuevo}`, { method: 'POST' });
-        } catch (e) { console.error("Error de red"); }
+        localStorage.setItem(storageKey, nuevo);
     }
 
     function abrirNFC() {
         nfcScreen.style.display = 'flex';
         setTimeout(() => nfcScreen.style.opacity = '1', 10);
-        
-        // Bolitas después de 1.5s
-        setTimeout(() => {
-            dotsContainer.classList.add('animate-dots');
-        }, 1500);
+        setTimeout(() => dotsContainer.classList.add('animate-dots'), 1500);
 
         setTimeout(() => {
             nfcScreen.style.opacity = '0';
-            setTimeout(async () => {
+            setTimeout(() => {
                 nfcScreen.style.display = 'none';
                 dotsContainer.classList.remove('animate-dots');
                 wrapper.style.transform = 'translateX(-100vw)';
-                await incrementarContadorGlobal();
+                screen2.scrollTop = 0;
+                incrementarContadorLocal();
             }, 350);
         }, 4500);
     }
@@ -238,7 +245,7 @@
         wrapper.style.transform = 'translateX(0)';
     }
 
-    window.onload = cargarContadorGlobal;
+    window.onload = cargarContadorLocal;
 </script>
 
 </body>
