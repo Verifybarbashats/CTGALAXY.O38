@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>VERIFY AUTHENTIC</title>
+    <style>
+        * { box-sizing: border-box; }
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            color: #000;
+        }
+
+        #main-wrapper {
+            display: flex;
+            width: 200vw;
+            height: 100dvh;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .container {
+            width: 100vw;
+            height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 3vh 20px;
+            box-sizing: border-box;
+            text-align: center;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        /* --- PANTALLA 1: INICIO --- */
+        .main-title-v1 { font-size: 50px; font-weight: 900; margin: 0; line-height: 1; margin-top: 2vh; }
+        .instruction-text { font-size: 13px; font-weight: 700; margin-top: 10px; line-height: 1.2; max-width: 280px; text-transform: uppercase; }
+        .logo-large { width: 85%; max-width: 280px; height: auto; margin: auto; }
+
+        /* --- PANTALLA 2: PRODUCTO (CT GALAXY) --- */
+        .back-button { position: absolute; top: 20px; left: 20px; cursor: pointer; z-index: 10; }
+        .logo-img { width: 90px; height: auto; margin-bottom: 2px; }
+        .brand-title { font-size: 46px; font-weight: 900; letter-spacing: -1.2px; margin: 0; line-height: 0.85; }
+        .brand-subtitle { font-size: 14px; font-weight: 700; margin-top: 4px; }
+
+        .product-img {
+            flex-grow: 1;
+            flex-shrink: 1;
+            width: 100%;
+            max-width: 360px;
+            max-height: 40vh;
+            object-fit: contain;
+            margin: 1.5vh 0;
+        }
+
+        .scan-label { font-size: 12px; font-weight: 600; letter-spacing: 0.5px; margin-bottom: 5px; }
+        .counter-group { font-size: 30px; font-weight: 700; color: #000; margin-bottom: 12px; display: flex; justify-content: center; gap: 8px; }
+        .verify-btn { width: 280px; height: auto; margin-bottom: 1.5vh; cursor: pointer; }
+
+        .footer { flex-shrink: 0; padding-bottom: 0.5vh; }
+        .footer-text { font-size: 13px; font-weight: 900; }
+        .footer-copyright { font-size: 7px; font-weight: 700; margin-top: 2px; }
+
+        /* --- PESTAÑITA NFC --- */
+        #nfc-screen {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 100;
+            flex-direction: column;
+            justify-content: flex-end;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+        }
+
+        .nfc-modal {
+            background: #000000;
+            width: 90%;
+            margin: 0 auto 25px auto;
+            border-radius: 30px;
+            border: 1px solid #a0a0a0;
+            padding: 45px 20px;
+            box-sizing: border-box;
+            color: white;
+            text-align: center;
+            position: relative;
+        }
+
+        .nfc-icon-img { width: 100px; height: auto; margin-bottom: 25px; margin-left: auto; margin-right: auto; display: block; }
+        .nfc-ready { font-size: 22px; font-weight: 600; margin-bottom: 12px; }
+        .nfc-desc { font-size: 14px; opacity: 0.75; line-height: 1.4; max-width: 250px; margin: 0 auto; }
+        .close-nfc { position: absolute; top: 20px; right: 25px; font-size: 24px; color: white; cursor: pointer; font-weight: 300; }
+
+        /* BOLITAS CON RETRASO DE 1.5s */
+        .dots-overlay {
+            position: absolute;
+            top: -65px; left: 50%;
+            transform: translateX(-50%);
+            width: 140px; height: 40px;
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .dot { width: 30px; height: 30px; background-color: #ffffff; border-radius: 50%; position: absolute; }
+        .animate-dots { opacity: 1; }
+        .animate-dots .dot-1 { animation: crossRight 1.5s infinite ease-in-out; }
+        .animate-dots .dot-2 { animation: crossLeft 1.5s infinite ease-in-out; }
+
+        @keyframes crossRight { 0%, 100% { transform: translateX(-45px); opacity: 0.3; } 50% { transform: translateX(45px); opacity: 1; } }
+        @keyframes crossLeft { 0%, 100% { transform: translateX(45px); opacity: 0.3; } 50% { transform: translateX(-45px); opacity: 1; } }
+    </style>
+</head>
+<body>
+
+<div id="main-wrapper">
+    <div class="container">
+        <div class="header-section">
+            <h1 class="main-title-v1">VERIFY HAT</h1>
+            <p class="instruction-text">TAP YOUR PHONE NEXT TO THE HAT TAG TO AUTHENTICATE YOUR BARBAS PRODUCT</p>
+        </div>
+        <img src="logo.png" class="logo-large">
+        <div class="scan-section">
+            <img src="verify.png" class="verify-btn" onclick="abrirNFC()">
+            <div class="footer">
+                <div class="footer-text">QUIEN MÁS SI NO BARBAS?</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="back-button" onclick="irAInicio()">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.5">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+        </div>
+
+        <div class="header-section">
+            <img src="logo.png" class="logo-img">
+            <h1 class="brand-title">AUTHENTIC</h1>
+            <div class="brand-subtitle">CT GALAXY</div>
+        </div>
+
+        <img src="gorra.jpeg" class="product-img">
+
+        <div class="scan-section">
+            <div class="scan-label">TOTAL SCAN COUNT :</div>
+            <div class="counter-group">
+                <span id="num">1</span>
+                <span>SCANS</span>
+            </div>
+            
+            <img src="verify.png" class="verify-btn" style="cursor: default;">
+
+            <div class="footer">
+                <div class="footer-text">QUIEN MÁS SI NO BARBAS?</div>
+                <div class="footer-copyright">© 2025 EL BARBAS HATS. ALL RIGHTS RESERVED.</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="nfc-screen">
+    <div class="nfc-modal">
+        <div class="close-nfc" onclick="cerrarNFC()">✕</div>
+        <div id="dots-container" class="dots-overlay">
+            <div class="dot dot-1"></div>
+            <div class="dot dot-2"></div>
+        </div>
+        <img src="nfc.png" class="nfc-icon-img">
+        <div class="nfc-ready">Ready to scan</div>
+        <div class="nfc-desc">Reader is located along the middle of the backside of your phone</div>
+    </div>
+</div>
+
+<script>
+    const wrapper = document.getElementById('main-wrapper');
+    const nfcScreen = document.getElementById('nfc-screen');
+    const dotsContainer = document.getElementById('dots-container');
+    const numDisplay = document.getElementById("num");
+
+    // CONFIGURACIÓN GLOBAL (Usando KeyValue Store para que todos vean el mismo número)
+    const token = "barbas_ctgalaxy_2026"; 
+    const apiURL = `https://keyvalue.xyz/v1/key/${token}`;
+
+    async function cargarContadorGlobal() {
+        try {
+            const res = await fetch(apiURL);
+            const val = await res.text();
+            // Si la clave no existe o está vacía, mostrar 1
+            numDisplay.innerText = (val && val !== "Key not found") ? val : "1";
+        } catch (e) {
+            numDisplay.innerText = "1";
+        }
+    }
+
+    async function incrementarContadorGlobal() {
+        let actual = parseInt(numDisplay.innerText) || 1;
+        let nuevo = actual + 1;
+        numDisplay.innerText = nuevo;
+        try {
+            await fetch(`${apiURL}/${nuevo}`, { method: 'POST' });
+        } catch (e) {
+            console.error("Error sincronizando con la nube");
+        }
+    }
+
+    function abrirNFC() {
+        nfcScreen.style.display = 'flex';
+        setTimeout(() => nfcScreen.style.opacity = '1', 10);
+        
+        // Retraso de bolitas 1.5s
+        setTimeout(() => {
+            dotsContainer.classList.add('animate-dots');
+        }, 1500);
+
+        // Simular escaneo y pasar de página
+        setTimeout(() => {
+            nfcScreen.style.opacity = '0';
+            setTimeout(async () => {
+                nfcScreen.style.display = 'none';
+                dotsContainer.classList.remove('animate-dots');
+                wrapper.style.transform = 'translateX(-100vw)';
+                await incrementarContadorGlobal();
+            }, 350);
+        }, 4500);
+    }
+
+    function cerrarNFC() {
+        nfcScreen.style.opacity = '0';
+        setTimeout(() => {
+            nfcScreen.style.display = 'none';
+            dotsContainer.classList.remove('animate-dots');
+        }, 350);
+    }
+
+    function irAInicio() {
+        wrapper.style.transform = 'translateX(0)';
+    }
+
+    // Al cargar la web, traer el número real de la nube
+    window.onload = cargarContadorGlobal;
+</script>
+
+</body>
+</html>
